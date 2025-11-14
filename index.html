@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MariTea's Boba Shop</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css file.css">
+    
+</head>
+<body>
+    
+<!-- header starts -->       
+    <header>
+        
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+        <a href="#home" class="logo"><img src="https://i.postimg.cc/h4TYC3SM/LOGO.png" width="90" 
+                height="90"
+                alt=""></a>
+        
+        <nav class="navbar">
+            <a href="#home">home</a>
+            <a href="#about">about</a>
+            <a href="#products">products</a>
+            <a href="#contact">contact</a>
+        </nav>
+        
+        <div id="cartBtn" class="fas fa-shopping-cart">(<span id="cartCount">0</span>)</div>
+         <a href="shopnow.html"><div id="userBtn" class="logout">Log out</div>
+         
+     </header>
+     
+<!-- header ends -->    
+    
+<!-- home section starts -->  
+
+<section class="home" id="home">
+    
+    <div class="content">
+        <h3>Where there's joy in every tea</h3>
+        <span>Brewed just for you.</span>
+        <p>Our online store, now available!</p>
+        <a href="#products" class="btn">Our Menu</a>
+    </div>
+</section>
+
+<!-- about section starts --> 
+
+<section class="about" id="about">
+    
+    <h1 class="heading"> <span> about </span> us </h1>
+    
+    <div class="row">
+        
+        <div class="logo-container">
+            <img src="https://images.summitmedia-digital.com/spotph/images/2022/09/26/milk-tea-1-1664204784.jpg">
+            <h3> Best Boba Tea Shop</h3>
+        
+        </div>
+        
+        <div class="content">
+            <h4>How it all started</h4>
+         <p>Maritea’s was founded in 2025 with a goal of aligning milk tea shops to the new trends of online business. The business name “Maritea’s” is a pun joke that comes from a Filipino slang word, “Marites,” which refers to a person who loves to gossip. It represents the fun of sharing stories and connecting with friends. Maritea's is all about being the perfect companion for those moments, delivered right to your doorstep.</p>
+ <h4>Vision</h4>
+<p>Maritea's offers delicious yet affordable varieties of boba tea and snacks. The online shop is designed for easy online ordering and reliable delivery, perfect for those moments when you just want to stay at home. 
+</p>
+ <h4>Mission</h4>
+<p>Our mission is to make delicious and affordable boba tea accessible to everyone through a simple, fast, and convenient online ordering experience.
+</p>
+            <h4>why choose us?</h4>
+<p>Our vision is to build a great and effective e-commerce business and to please customers by consistently delivering high-quality yet affordable boba tea and excellent service. 
+</p>
+        </div>
+    </div>
+</section>
+
+<!-- about section ends --> 
+
+
+<!-- icons section starts -->
+<section class="icons-container">
+    <div class="icons">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/002/206/240/small_2x/fast-delivery-icon-free-vector.jpg">
+        <div class="info">
+            <h3>Free delivery around TIP QC!</h3>
+            <span>on all orders</span>
+        </div>
+</div>
+
+
+<div class="icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/2429/2429317.png">
+        <div class="info">
+            <h3>offer & gifts</h3>
+            <span>on all orders</span>
+        </div>
+</div>
+
+<div class="icons">
+        <img src="https://static.vecteezy.com/system/resources/previews/002/205/908/non_2x/checkout-payment-icon-free-vector.jpg">
+        <div class="info">
+            <h3>secured payments</h3>
+            <span> protected by Gcash</span>
+        </div>
+</div>
+</section>
+<!-- icons section ends-->
+
+<!-- products section starts -->
+<!-- Product Categories Filter -->
+
+<section class="products" id="products">
+    <h1 class="heading"> Our <span>Menu</span> </h1>
+    
+    <section class="categories">
+  <button class="category-btn" data-category="all">All</button>
+  <button class="category-btn" data-category="classic">Classic Milkteas</button>
+  <button class="category-btn" data-category="fruit">Fruit Teas</button>
+  <button class="category-btn" data-category="premium">Premium Milkteas</button>
+  <button class="category-btn" data-category="frappe">Frappes</button>
+  <button class="category-btn" data-category="sides">Sides</button>
+</section>
+
+    <!-- Milkteas start -->
+    <div class="box-container">
+        <div class="box" data-category="classic">
+            
+            <div class="image">
+                <img src="https://i.postimg.cc/kMKHjhn0/Okinawa.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Okinawa">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Okinawa</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="classic">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/T2gskHR0/Wintermelon.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Wintermelon">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Wintermelon</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="classic">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/8kMYynpD/Hokkaido.png"
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Hokkaido">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Hokkaido</h3>
+           </div>
+
+        </div>
+        
+        <div class="box" data-category="classic">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/wTzGncvS/Chocolate.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Chocolate">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Chocolate</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="classic">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/kMKHjhnf/Strawberry-PT.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Strawberry">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Strawberry</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="classic">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/5NJRDq0h/Dark-Chocolate.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Dark Chocolate">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Dark Chocolate</h3>
+            </div>
+        </div>
+    </div>
+        <!-- Milkteas end -->
+        
+        
+        <!-- fruit teas start -->
+        
+    <div class="box-container">
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/v8fKPSYF/Mango-FT.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Mango">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Mango</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/qByFmZkb/Strawberry-FT.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Strawberry">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Strawberry</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/BQ3VRc6R/Green-apple.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Green Apple">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Green Apple</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/MZVLsrWL/Peach-Mango.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Peach Mango">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Peach Mango</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/CMk2v6FW/Lychee.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Lychee">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Lychee</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/bYk56FzF/Rasberry.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                    <button class="add-btn" data-name="Raspberry">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Raspberry</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="fruit">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/jdTFBQ2r/Four-Season.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Four Seasons">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Four Seasons</h3>
+            </div>
+        </div>
+    </div>
+        <!-- fruit teas end -->
+        
+        <!-- premium milkteas start -->
+    <div class="box-container">
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/ydczy1p4/Matcha.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Matcha">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Matcha</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/8PG0xBcD/Choco-Matcha.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Choco Matcha">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Choco Matcha</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/c1wzD5xG/Mango-PT.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Mango">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Mango</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/28YKgFy5/Almond.png" 
+                width="240" 
+                height="225"
+                alt="">
+               <div class="button">
+                   <button class="add-btn" data-name="Almond">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Almond</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/nVBWdwHP/Red-Velvet.png" 
+                width="240" 
+                height="225"
+                alt="">
+               <div class="button">
+                   <button class="add-btn" data-name="Red Velvet">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Red Velvet</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="premium">
+               
+            <div class="image">
+                <img src="https://i.postimg.cc/4NGSjbd0/Hazelnut.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Hazelnut">Add to Cart</button>
+                </div>
+            </div>
+           <div class="content">
+                <h3>Hazelnut</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/qMr5WXqB/Black-Forest.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Black Forest">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Black Forest</h3>
+            </div>
+            </div>
+        
+        <div class="box" data-category="premium">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/DyhMRd0T/Cheesese-Cake.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Cheese Cake">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Cheese Cake</h3>
+            </div>
+            </div>
+    </div>
+        <!-- premium milkteas end -->
+        
+         <!-- frappe start -->
+    <div class="box-container">
+        <div class="box" data-category="frappe">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/SQCPZtS0/Oreo.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Oreo">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Oreo</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="frappe">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/05D4tHkP/Java-Chip.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Java Chip">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Java Chip</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="frappe">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/CL0Q9H5p/Dark-Mocha.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Dark Mocha">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Dark Mocha</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="frappe">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/5NJRDqyd/Cookie-Crumble.png"
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Coffee Crumble">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Coffee Crumble</h3>
+            </div>
+        </div>
+        
+        <div class="box" data-category="frappe">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/gkpT1qjz/Caramel-Macchiato.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Caramel Macchiato">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Caramel Macchiato</h3>
+            </div>
+        </div>
+        
+    </div>
+        <!-- frappe end -->
+        
+         <!-- sides start -->
+    
+    <div class="box-container">
+        <div class="box" data-category="sides">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/pXv63Yrv/Fries.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Fries">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Fries</h3>
+                <div class="price">₱50</div>
+            </div>
+        </div>
+        
+        <div class="box" data-category="sides">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/gc87MBY1/Nachos.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Nachos">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Nachos </h3>
+                <div class="price">₱60</div>
+            </div>
+        </div>
+        
+        <div class="box" data-category="sides">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/QN1z6nXf/Waffle.png" 
+                width="240" 
+                height="225"
+                alt="">
+                <div class="button">
+                   <button class="add-btn" data-name="Waffles">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Waffles  </h3>
+                <div class="price">₱50</div>
+            </div>
+        </div>
+        
+        <div class="box" data-category="sides">
+                
+            <div class="image">
+                <img src="https://i.postimg.cc/Yq7sTf0C/Burger.png" 
+                width="240" 
+                height="225"
+                alt="">
+               <div class="button">
+                   <button class="add-btn" data-name="Burger">Add to Cart</button>
+                </div>
+            </div>
+            <div class="content">
+                <h3>Burger </h3>
+                <div class="price">₱60</div>
+            </div>
+        </div>
+        
+    </div>
+        <!-- sides end -->
+
+</section>
+
+ <!-- Mini size popup -->
+  <div id="sizePopup" class="size-popup">
+    <div class="popup-content">
+      <h4>Select Size</h4>
+      <button class="size-option" data-size="Small" data-price="35">Small - ₱35</button>
+      <button class="size-option" data-size="Medium" data-price="45">Medium - ₱45</button>
+      <button class="size-option" data-size="Large" data-price="55">Large - ₱55</button>
+    </div>
+  </div>
+
+  <!-- 🛒 CART MODAL -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close-cart" id="closeCart">&times;</span>
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <h3>Total: ₱<span id="totalPrice">0</span></h3>
+      </div>
+<button class="checkout-btn" id="checkoutBtn">Checkout</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+<!-- products section ends --> 
+
+<section class="addtocart" id="addtocart">
+    <h1 class="heading"> Your <span>Cart</span> </h1>
+</section>
+
+<!-- contact section starts --> 
+<section class="contact" id="contact">
+    <h1 class="heading"> <span> contact </span>info</h1>
+   <div class="box">
+       <div class="content">
+           <p><span class="head">Number:</span> <span class="info">09923720370</span></p>
+      <br>
+      <hr>
+      <br>
+      <p><span class="head">Gmail:</span> <span class="info">MariTeas@gmail.com</span></p>
+      <br>
+      <hr>
+      <br>
+      <p><span class="head">Location:</span> <span class="info">Cubao, Quezon City, Philippines</span></p>
+        </div>
+    </div>
+        
+
+</section>
+<!-- contact section ends --> 
+
+<!-- footer section starts --> 
+<section class="footer">
+    <div class="credit">2025 Maritea’s <span> All Rights Reserved.</span> </div>
+</section>
+<!-- footer section ends --> 
+
+
+<!-- home section ends -->  
+</body>
+</html>
+
+
+
+

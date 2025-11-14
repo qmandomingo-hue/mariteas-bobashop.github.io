@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Details - The Cozy Cup Café</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #C6A664;
+      --gold-dark: #b6954b;
+      --gold-light: #EAD79A;
+      --ivory: #FFF8E7;
+      --charcoal: #2E2E2E;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ivory);
+      font-family: "Poppins", sans-serif;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 3%;
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .payment-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url(https://pausoriano25.wordpress.com/wp-content/uploads/2015/04/frappe-cups.jpg) center/cover no-repeat;
+      padding: 8rem 2rem 4rem;
+    }
+
+    .payment-container {
+      background: var(--white);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 3rem 3.5rem;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .payment-container h1 {
+      font-size: 3rem;
+      color: #485e3a;
+      margin-bottom: 2.5rem;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #e3be17;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--gold);
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 1rem;
+      background-color: #fff;
+      transition: border 0.3s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 5px rgba(198,166,100,0.4);
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-top: 2rem;
+    }
+
+    .cart-summary {
+      text-align: left;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+    }
+
+    .cart-summary ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .cart-summary li {
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.3rem;
+    }
+
+    .pay-btn {
+      width: 100%;
+      border: none;
+      padding: 1rem 0;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background: #485e3a;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+
+    .pay-btn:hover {
+      transform: scale(1.05);
+      background: var(--white);
+      color: var(--charcoal);
+      box-shadow: 0 0 1rem rgba(0,0,0,0.2);
+    }
+
+    .confirmation {
+      display: none;
+      font-family: "Poppins", sans-serif;
+      color: var(--charcoal);
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .payment-container {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.postimg.cc/h4TYC3SM/LOGO.png" alt="Logo">
+  </header>
+
+  <section class="payment-page">
+    <div class="payment-container">
+      <h1>Payment Details</h1>
+      <form id="paymentForm">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" placeholder="Enter your address" required>
+
+        <label for="method">Payment Method</label>
+        <select id="method" required>
+          <option value="">Select a method</option>
+          <option>GCash</option>
+          <option>Cash on Delivery</option>
+        </select>
+
+        <div class="cart-summary">
+          <h3>Your Order:</h3>
+          <ul id="cartItemsList"></ul>
+        </div>
+
+        <div class="total">Total: ₱<span id="displayTotal">0</span></div>
+
+        <button type="submit" class="pay-btn">Pay Now</button>
+      </form>
+
+      <div class="confirmation">✅ Payment Successful! Thank you for your order.</div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load cart items and total from localStorage saved by cart.html
+      const cart = JSON.parse(localStorage.getItem("savedCart")) || [];
+      let total = 0;
+
+      const cartList = document.getElementById("cartItemsList");
+      cartList.innerHTML = "";
+
+      if (cart.length > 0) {
+        cart.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = `${item.name} × ${item.qty} — ₱${item.price * item.qty}`;
+          cartList.appendChild(li);
+          total += item.price * item.qty;
+        });
+      } else {
+        cartList.innerHTML = "<li>No items found.</li>";
+      }
+
+      document.getElementById("displayTotal").textContent = total;
+
+      // Payment form submission
+      const paymentForm = document.getElementById("paymentForm");
+      paymentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        paymentForm.style.display = "none";
+        document.querySelector(".confirmation").style.display = "block";
+
+        // Clear cart after successful payment
+        localStorage.removeItem("savedCart");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+:root{
+    --green:006400;
+}
+
+*{
+    margin:0; padding:0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, Sans-Serif;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: .2s linear;
+}
+
+html{
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x: hidden;
+}
+
+section{
+    padding:2rem 9%;
+} 
+
+.heading{
+    text-align: center;
+    font-size: 4rem;
+    color:#FFFACD;
+    padding: 1rem;
+    background: #52704d;
+}
+
+.heading span{
+    color:#FFD700;
+}
+
+.btn{
+    display: inline-block;
+    margin-top: 1rem;
+    border-radius: 5rem;
+    background:#333;
+    color:#fff;
+    padding: .9rem 3.5rem;
+    cursor: pointer;
+    font-size: 1.7rem;
+}
+
+.btn:hover{
+    background:#fff;
+    color:#000000;
+    transition: all 0.5s ease-in-out;
+}
+
+header{
+    position: fixed;
+    top:0; left:0; right:0;
+    background: #fff;
+    padding: 2rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+header .navbar a{
+    font-size: 2rem;
+    padding:0 1.5rem;
+    color: #DAA520;
+    
+}
+
+header .navbar a:hover{
+    color: #FFD700;
+    
+}
+
+header .fa-shopping-cart {
+    font-size: 2rem;
+    color:#6B8E23;
+    cursor: pointer;
+}
+
+header .fa-shopping-cart:hover{
+    font-size: 2rem;
+    color:#8FBC8B;
+    
+}
+
+header .logout {
+  font-size: 2rem;
+  color: #6B8E23;
+  cursor: pointer;
+}
+header .logout:hover {
+  color: #8FBC8B;
+}
+
+header #toggler{
+    display: none;
+}
+
+header .fa-bars{
+    font-size: 3rem;
+    color:#000000;
+    border-radius: .5rem;
+    padding: .5rem 1.5rem;
+    cursor: pointer;
+    border: 1rem solid rgba(0,0,0,.3);
+    display: none;
+}
+
+.home{
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    background:url(https://img.freepik.com/premium-photo/boba-milk-tea-taiwan-milk-tea-with-bubble-white-background_431906-3489.jpg) no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.home .content{
+    max-width: 50rem;
+}
+
+.home .content h3{
+    font-size: 6rem;
+    color: #556B2F;
+}
+
+.home .content span{
+    font-size: 3.5rem;
+    color:#BDB76B;
+    padding:1rem 0;
+    line-height: 1.5;
+}
+
+.home .content p{
+    font-size: 3.5rem;
+    color:#000000;
+    padding:1rem 0;
+    line-height: 1.5;
+}
+    
+.about .row{
+    display: flex;
+    align-items: center;
+    gap:2rem;
+    flex-wrap: wrap;
+    padding:2rem 0;
+    padding-bottom: 3rem;
+}
+
+.about .row .logo-container{
+    flex:1 1 40rem;
+    position: relative;
+}
+    
+.about .row .logo-container img{
+    width:100%;
+    border:1.5rem solid #fff;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+    height: 100%;
+    object-fit: cover;
+}   
+
+.about .row .logo-container h3{
+    position: absolute;
+    top:50%; transform: translateY(-50%);
+    font-size: 5rem;
+    background: white;
+    width: 100%;
+    padding: 3rem 2rem;
+    text-align: center;
+    mix-blend-mode: screen;
+}
+     
+.about .row .content{
+    width:100%;
+    border:1.5rem solid #fff;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+    display: flex;
+    align-items: center;
+    gap:2rem;
+    flex-wrap: wrap;
+    padding:2rem 0;
+    padding-bottom: 3rem;
+
+}    
+
+.about .row .content h4{
+    font-size: 4rem;
+    color: green;
+}
+
+.about .row .content p{
+    font-family: Arial;
+    color:#999;
+    padding:.5rem 0;
+    padding-top: 1rem;
+    line-height: 1.5;
+    font-size: 2.5rem;
+}
+
+.icons-container{
+    background: #eee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    Padding-top: 5rem;
+    Padding-bottom: 5rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+.icons-container:hover{
+    background: #afcca5;
+    transition: all 1s ease-in-out;
+}
+   
+.icons-container .icons{
+background:#fff;
+border: .1rem solid rgba(0,0,0,.1);
+padding: 2rem;
+display: flex;
+align-items: center;
+flex: 1 1 25rem;
+}
+
+.icons-container .icons:hover{
+background: #fff;
+display: flex;
+align-items: center;
+flex: 1 1 25rem;
+transition: all 0.5s ease-in-out;
+}
+    
+.icons-container .icons img{
+    height: 5rem;
+    margin-right:2rem;
+}
+
+.icons-container .icons h3{
+    color: #333;
+    padding-bottom:.5rem;
+    font-size: 1.5rem;    
+}
+
+.icons-container .icons h3:hover{
+    color: #d6c11e;
+}
+.icons-container .icons span{
+    color: #555;
+    font-size: 1.3rem;    
+}
+
+.category-btn {
+    padding: 10px 20px;
+    margin: 5px;
+    border: 2px solid #facc16;  /* default outline */
+    background: transparent;
+    color: #facc16;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    background: #edd907;
+    color: #fff;
+    border: 2px solid #edd907;
+     transition: all 0.4s ease;
+}
+
+/* Active Button - solid outline and background slightly shaded */
+.category-btn.active {
+    background: #edd907;
+    color: #fff;
+    border: 2px solid #edd907; /* solid border */
+}
+
+
+.products .box-container{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .products .box{
+      background: #fff;
+      padding: 2rem;
+      border: .1rem solid rgba(0,0,0,.1);
+      border-radius: 1rem;
+      box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+      text-align: center;
+    }
+
+    .products .box h3{
+      font-size: 2.5rem;
+      color: #556B2F;
+      margin-bottom: 1rem;
+    }
+
+    .products .box p{
+      font-size: 1.5rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .products .box ul{
+      list-style: none;
+      padding: 0;
+    }
+
+    .products .box ul li{
+      font-size: 1.5rem;
+      padding: .3rem 0;
+      color: #333;
+    }
+
+    .products .box:hover{
+      transform: scale(1.05);
+      border-color: #FFD700;
+    }
+    
+    .products .image{
+        position: relative;
+        text-align: center;
+        padding-top:2rem;
+        overflow:hidden;
+    }
+    
+    .products .image img{
+        height:25rem;
+    }
+    
+.products .box:hover .image img{
+        transform: scale(1.1);
+    }
+
+.products .box-container .box .image .button{
+        position: absolute;
+        bottom:-7rem; left:0; right:0;
+        display: flex;
+     }
+     
+.products .box-container .box:hover .image .button{
+        bottom:0;
+    }
+
+.products .box-container .box .button{
+        color: green;
+}
+
+.products .box-container .box:hover .image .button .add-btn{
+        height: 5rem;
+        line-height: 5rem;
+        font-size: 2rem;
+        width:100%;
+        background-color:#4f6326;
+        color:#fff;
+        border-color: #4f6326;
+    }
+    
+     .products .box-container .box .image .button .add-btn{
+        border-left: .1rem solid #fff7;
+        border-right: .1rem solid #fff7;
+        width:100%;
+    }
+    
+.products .box-container .box .image .button:hover .add-btn{
+        background:#333;
+        border-color: #333;
+    }
+
+.products .box-container .box .content{
+    padding:2rem;
+    text-align: center;
+}
+
+.products .box-container .box .content h3{
+    font-size: 2.5rem;
+    color:#333;
+}
+
+.products .box-container .box .content .price{
+    font-size: 1.5rem;
+    color: #4b633f;
+    font-weight: bolder;
+    padding-top: 1rem;
+    
+}
+
+.products .box-container .box .content .price span{
+    font-size: 2rem;
+    color: #302415;
+    font-weight: lighter;
+    padding-top: 1rem;
+    
+}
+
+/* 🧋 Enhanced Product Size Popup */
+.size-popup {
+  display: none;
+  position: fixed;
+  background: #fdfdfd;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  padding: 2rem;
+  z-index: 3000;
+  width: 250px;
+  animation: popupFade 0.25s ease;
+  text-align: center;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.size-popup h4 {
+  font-size: 1.8rem;
+  color: #4b633f;
+  margin-bottom: 1rem;
+}
+
+.size-option {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.8rem;
+  background: #6b8e23;
+  color: #fff;
+  border: none;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.size-option:hover {
+  background: #fcbf14;
+}
+
+/* 🛒 Cart Modal */
+.cart-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.cart-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  position: relative;
+  font-size: 15px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.close-cart {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #333;
+}
+
+.cart-item {
+  border-bottom: 1px solid #ccc;
+  font-size: 15px;
+  padding: 0.8rem 5rem;
+}
+
+.remove-btn {
+  background: #b22222;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: .5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.remove-btn:hover {
+  background: #800000;
+}
+
+.checkout-btn {
+  margin-top: 1rem;
+  background: #4b633f;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.checkout-btn:hover {
+  background: #2e4027;
+}
+
+.contact .box {
+    display: flex;
+    flex-direction: column; /* Makes content stack neatly */
+    align-items: center;    /* Centers inner elements */
+    text-align: center;     /* Text alignment */
+    gap: 1.5rem;
+    flex: 1 1 40rem;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+    border: .1rem solid rgba(0,0,0,.1);
+    background: #fff;
+    border-radius: .5rem;
+    width: 100%;
+}
+
+.contact .box .content p {
+    font-size: 25px;
+    margin: 0.5rem 0;
+}
+
+.contact .box .content p:hover {
+    font-size: 29px;
+    margin: 0.5rem 0;
+}
+
+.contact .box .content .head {
+    font-weight: bold;
+    color: #333;
+}
+
+.contact .box .content .head:hover {
+    font-weight: bold;
+    color: #ccad25
+}
+
+
+.contact .box .content .info {
+    font-weight: normal;
+    color: #555;
+}
+
+.contact .box .content .info:hover {
+    font-weight: normal;
+    color: green;
+}
+
+/* Style for horizontal lines */
+.contact .box .content hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 0.8rem auto;
+}
+
+.footer .credit {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 2.5rem;
+    font-size: 2rem;
+    color: #333;
+    border-top: .1rem solid rgba(0,0,0,.1);
+}
+
+.footer .credit span{
+    color: #000000;
+}
+
+
+    /* Responsive */
+    @media (max-width:991px) {
+      html{ font-size: 55%; }
+      header{ padding: 2rem; }
+      section{ padding: 2rem; }
+      .home{ background-position: left; }
+    }
+
+    @media (max-width:768px){
+      header .fa-bars{ display: block; }
+      header .navbar{
+        position:absolute;
+        top:100%; left:0; right:0;
+        background: #eee;
+        border-top: .1rem solid rgba(0,0,0,.1);
+        display: none;
+      }
+      header .navbar a{
+        margin:1.5rem;
+        padding:1.5rem;
+        background:#fff;
+        border: .1rem solid rgba(0,0,0,.1);
+        display: block;
+      }
+    }
+
+   @media (max-width:450px) {
+      html{ font-size: 50%; }
+      .heading{ font-size: 3rem; }
+
+
+
+
+
+

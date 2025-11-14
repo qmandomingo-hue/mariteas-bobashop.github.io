@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Selene Accessories</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="css file.css">
+  <link rel="stylesheet" href="cart.css">
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --green-soft: #A8D5BA;
+  --green-light: #D6F5E0;
+  --yellow-soft: #FFF3B0;
+  --white: #FFFFFF;
+  --charcoal: #2E2E2E;
+  --gray-light: #EAEAEA;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: white;
+  padding: 0.5rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 1000;
+  box-shadow: 0 0.3rem 0.8rem rgba(0,0,0,0.1);
+}
+
+header .logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+header .logo img:hover {
+  transform: scale(1.05);
+}
+
+/* ===== PAGE LAYOUT ===== */
+body, html {
+  height: 100%;
+  margin: 0;
+  background: url(https://maxbetweenbreads.com/wp-content/uploads/2024/12/Tiramisu-Frappe-Bubble-Tea-2-01.jpg) no-repeat center/cover;
+  font-family: "Poppins", sans-serif;
+}
+
+.cart-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9rem 2rem 5rem;
+  background: url(https://cookingwithcocktailrings.com/wp-content/uploads/2022/02/Iced-Black-Tea-Latte-with-Cheese-Foam-32-scaled.jpg) no-repeat center/cover;
+}
+
+/* ===== CART CONTAINER ===== */
+.cart-container {
+  width: 100%;
+  max-width: 1100px;
+  background: var(--white);
+  padding: 3rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.08);
+}
+
+.cart-container h1 {
+  text-align: center;
+  color: #103319;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.5rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+th {
+  background: #485e3a;
+  color: #f5f4d3;
+  text-align: left;
+  padding: 1rem;
+  font-family: "Poppins", sans-serif;
+}
+
+td {
+  padding: 1.2rem;
+  border-bottom: 1px solid var(--gray-light);
+  color: var(--charcoal);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== INPUT & BUTTONS ===== */
+.quantity input {
+  width: 60px;
+  padding: 0.4rem;
+  border: 1px solid var(--gray-light);
+  border-radius: 0.6rem;
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+.remove-btn {
+  background: var(--yellow-soft);
+  color: var(--charcoal);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-size: 1.3rem;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.remove-btn:hover {
+  background: var(--green-soft);
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+/* ===== TOTAL & ACTIONS ===== */
+.cart-total {
+  text-align: right;
+  margin-top: 2rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--charcoal);
+}
+
+.cart-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+}
+
+.cart-buttons .btn {
+  text-decoration: none;
+  padding: 1rem 3rem;
+  border-radius: 3rem;
+  background: #485e3a;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cart-buttons .btn:hover {
+  background: var(--white);
+  color: var(--charcoal);
+  box-shadow: 0 0 1rem rgba(0,0,0,0.15);
+  transform: scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--green-light);
+  color: var(--charcoal);
+  font-size: 1.4rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  th { display: none; }
+  td {
+    padding: 1rem 0;
+    text-align: right;
+    position: relative;
+  }
+  td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 50%;
+    padding-left: 1rem;
+    font-weight: bold;
+    text-align: left;
+  }
+  .cart-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="https://i.postimg.cc/h4TYC3SM/LOGO.png" width="100" height="100" alt="Selene Logo">
+    </a>
+  </header>
+
+  <!-- Cart Section -->
+  <section class="cart-page">
+    <div class="cart-container">
+      <h1>Your Shopping Cart</h1>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody id="cartItems"></tbody>
+      </table>
+
+      <div class="cart-total">
+        Total: ₱<span id="totalPrice">0</span>
+      </div>
+
+      <div class="cart-buttons">
+        <a href="index.html" class="btn">← Continue Shopping</a>
+        <a href="payment.html" class="btn" id="checkoutBtn">Proceed to Checkout →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="footer">
+    <div class="credit">2025 Selene Accessories <span> All Rights Reserved.</span></div>
+  </section>
+
+  <script>
+    const cartTable = document.getElementById('cartItems');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('savedCart')) || [];
+      cartTable.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartTable.innerHTML = `<tr><td colspan="5" style="text-align:center;">Your cart is empty.</td></tr>`;
+        totalPriceEl.textContent = '0';
+        checkoutBtn.style.pointerEvents = 'none';
+        checkoutBtn.style.opacity = '0.5';
+        return;
+      }
+
+      checkoutBtn.style.pointerEvents = 'auto';
+      checkoutBtn.style.opacity = '1';
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        const row = `
+          <tr>
+            <td data-label="Product">${item.name} (${item.size})</td>
+            <td data-label="Price">₱${item.price}</td>
+            <td data-label="Quantity" class="quantity">
+              <input type="number" value="${item.qty}" min="1" data-index="${index}">
+            </td>
+            <td data-label="Total">₱${itemTotal}</td>
+            <td data-label="Remove">
+              <button class="remove-btn" data-index="${index}">Remove</button>
+            </td>
+          </tr>`;
+        cartTable.insertAdjacentHTML('beforeend', row);
+      });
+
+      totalPriceEl.textContent = total;
+
+      // Remove buttons
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = btn.dataset.index;
+          let cart = JSON.parse(localStorage.getItem('savedCart')) || [];
+          cart.splice(index, 1);
+          localStorage.setItem('savedCart', JSON.stringify(cart));
+          loadCart();
+        });
+      });
+
+      // Quantity change
+      document.querySelectorAll('.quantity input').forEach(input => {
+        input.addEventListener('input', () => {
+          const index = input.dataset.index;
+          let cart = JSON.parse(localStorage.getItem('savedCart')) || [];
+          cart[index].qty = parseInt(input.value) || 1;
+          localStorage.setItem('savedCart', JSON.stringify(cart));
+          loadCart();
+        });
+      });
+    }
+
+    window.addEventListener('load', loadCart);
+
+    // Checkout button
+    checkoutBtn.addEventListener('click', () => {
+      const cart = JSON.parse(localStorage.getItem('savedCart')) || [];
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert('✅ Thank you for your purchase! Redirecting to payment...');
+      window.location.href = 'payment.html';
+    });
+  </script>
+</body>
+</html>

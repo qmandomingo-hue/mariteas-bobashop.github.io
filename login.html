@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MariTea Login/Register</title>
+<style>
+:root {
+    --green: #4b633f;
+    --lightgreen: #6B8E23;
+    --gold: #FFD700;
+    --bg-color: rgba(255,255,255,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body { min-height:100vh; display:flex; justify-content:right; align-items:right; background:url('https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bWlsayUyMHRlYXxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000') no-repeat center/cover; background-size:cover;}
+
+.auth-container { width:100%; max-width:450px; background:rgba(255,255,255,0.9); border-radius:2rem; box-shadow:0 15px 35px rgba(0,0,0,0.4); backdrop-filter:blur(10px); padding-top: 2.5rem; padding-left: 2rem; padding-right: 2rem; padding-bottom:2rem; text-align:center; animation:fadeIn 1s ease forwards;}
+
+.auth-container h1 { font-size:2.5rem; color:var(--green); margin:2rem 0 0.5rem 0; animation:slideDown 0.8s ease forwards;}
+.auth-container p.quote { font-size:1.4rem; color:var(--gold); font-style:italic; margin-bottom:2rem; opacity:0; transform:translateY(-10px); animation:slideDown 1s 0.5s ease forwards;}
+
+.tabs { display:flex; border-radius:1rem; overflow:hidden; margin:1rem 2rem; box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.tabs button { flex:1; padding:1rem 0; cursor:pointer; font-size:1.6rem; font-weight:600; border:none; background:var(--green); color:var(--gold); transition:all 0.4s ease; position:relative;}
+.tabs button.active { background:var(--gold); color:var(--green); font-weight:bold; font-size:1.7rem;}
+.tabs button:hover:not(.active) { background:var(--lightgreen); color:white;}
+
+form { display:none; flex-direction:column; padding:1rem 2.5rem 0 2.5rem; gap:2rem; animation:fadeIn 0.5s ease;}
+form.active { display:flex;}
+
+.input-group { position:relative; }
+.input-group input { width:100%; padding:1.2rem 1rem 0.6rem 1rem; font-size:1.5rem; border:2px solid var(--lightgreen); border-radius:0.8rem; background:transparent; color:black; outline:none; transition:0.3s;}
+.input-group label { position:absolute; left:1rem; top:50%; transform:translateY(-50%); font-size:1.5rem; color:darkgreen; pointer-events:none; transition: all 0.3s ease;}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label { top:0.3rem; left:1rem; font-size:1.2rem; color:var(--gold); background:var(--bg-color); padding:0 0.2rem; border-radius:0.3rem;}
+
+button.submit-btn { padding:1rem; font-size:1.6rem; border-radius:2rem; background:linear-gradient(90deg, var(--lightgreen), var(--green)); color:white; font-weight:bold; cursor:pointer; border:none; transition:all 0.4s ease;}
+button.submit-btn:hover { background:linear-gradient(90deg, var(--gold), var(--lightgreen)); transform:scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,0.4);}
+
+.error-message { color:#ff4d4d; font-size:1.4rem; display:none; text-align:center;}
+.forgot-password { font-size:1.2rem; color:var(--green); cursor:pointer; text-decoration:underline; margin-top:-1rem; }
+
+@keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+@keyframes slideDown { from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);} }
+
+@media (max-width:500px){ .tabs button{ font-size:1.4rem; padding:1rem 0;} form{padding:2rem;} }
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+    <h1>Welcome to MariTea's</h1>
+    <p class="quote">"Sip happiness, one bubble at a time."</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-target="loginForm">Login</button>
+        <button class="tab-btn" data-target="registerForm">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="active">
+        <div class="input-group">
+            <input type="text" id="loginUsername" placeholder=" " required>
+            <label>Username</label>
+        </div>
+        <div class="input-group">
+            <input type="password" id="loginPassword" placeholder=" " required>
+            <label>Password</label>
+        </div>
+        <button type="button" class="submit-btn" id="loginBtn">Login</button>
+        <p class="error-message" id="loginError">Invalid username or password!</p>
+        <p class="forgot-password" id="forgotPass">Forgot Password?</p>
+
+        <!-- Forgot password inline section -->
+        <div id="forgotSection" style="display:none; flex-direction:column; gap:1rem;">
+            <div class="input-group">
+                <input type="email" id="forgotEmail" placeholder=" ">
+                <label>Enter your registered email</label>
+            </div>
+            <button type="button" class="submit-btn" id="sendCodeBtn">Send Code</button>
+            <div id="codeSection" style="display:none; flex-direction:column; gap:1rem;">
+                <div class="input-group">
+                    <input type="text" id="enteredCode" placeholder=" ">
+                    <label>Enter verification code</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="newPassword" placeholder=" ">
+                    <label>Enter new password</label>
+                </div>
+                <button type="button" class="submit-btn" id="resetPassBtn">Reset Password</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm">
+        <div class="input-group">
+            <input type="text" id="regUsername" placeholder=" " required>
+            <label>Username</label>
+        </div>
+        <div class="input-group">
+            <input type="email" id="regEmail" placeholder=" " required>
+            <label>Email</label>
+        </div>
+        <div class="input-group">
+            <input type="password" id="regPassword" placeholder=" " required>
+            <label>Password</label>
+        </div>
+        <div class="input-group">
+            <input type="password" id="regConfirm" placeholder=" " required>
+            <label>Confirm Password</label>
+        </div>
+        <button type="button" class="submit-btn" id="registerBtn">Register</button>
+        <p class="error-message" id="regError">Please fill all fields correctly!</p>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const forms = document.querySelectorAll('form');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            forms.forEach(f => f.classList.remove('active'));
+            document.getElementById(tab.dataset.target).classList.add('active');
+        });
+    });
+
+    const users = [{username:'admin', password:'1234', email:'admin@example.com'}];
+    let verificationCode = null;
+    let currentEmail = null;
+
+    // Login
+    document.getElementById('loginBtn').addEventListener('click', ()=>{
+        const u = document.getElementById('loginUsername').value.trim();
+        const p = document.getElementById('loginPassword').value.trim();
+        const user = users.find(x=>x.username===u && x.password===p);
+        if(user){
+            alert(`Welcome ${u}! Redirecting...`);
+            window.location.href = 'index.html';
+        } else { document.getElementById('loginError').style.display='block'; }
+    });
+
+    // Register
+    document.getElementById('registerBtn').addEventListener('click', ()=>{
+        const u = document.getElementById('regUsername').value.trim();
+        const e = document.getElementById('regEmail').value.trim();
+        const p = document.getElementById('regPassword').value.trim();
+        const c = document.getElementById('regConfirm').value.trim();
+        if(u && e && p && p===c){
+            users.push({username:u, password:p, email:e});
+            alert('✅ Registration successful! Please login.');
+            tabs[0].click();
+        } else { document.getElementById('regError').style.display='block'; }
+    });
+
+    // Show forgot password section
+    document.getElementById('forgotPass').addEventListener('click', ()=>{
+        document.getElementById('forgotSection').style.display = 'flex';
+    });
+
+    // Send code
+    document.getElementById('sendCodeBtn').addEventListener('click', ()=>{
+        const email = document.getElementById('forgotEmail').value.trim();
+        const user = users.find(x => x.email === email);
+        if(!user){ alert("❌ Email not found!"); return; }
+        currentEmail = email;
+        verificationCode = Math.floor(100000 + Math.random()*900000);
+        alert(`A verification code has been sent to your email (simulated): ${verificationCode}`);
+        document.getElementById('codeSection').style.display = 'flex';
+    });
+
+    // Reset password
+    document.getElementById('resetPassBtn').addEventListener('click', ()=>{
+        const entered = document.getElementById('enteredCode').value.trim();
+        const newPass = document.getElementById('newPassword').value.trim();
+        const user = users.find(x=>x.email===currentEmail);
+        if(entered == verificationCode && newPass){
+            user.password = newPass;
+            alert("✅ Password updated! You can now login.");
+            // Reset forgot password form
+            document.getElementById('forgotSection').style.display = 'none';
+            document.getElementById('codeSection').style.display = 'none';
+            document.getElementById('forgotEmail').value = '';
+            document.getElementById('enteredCode').value = '';
+            document.getElementById('newPassword').value = '';
+        } else {
+            alert("❌ Incorrect code or empty password.");
+        }
+    });
+
+    document.querySelectorAll('input').forEach(input=>{
+        input.addEventListener('input', ()=>{
+            document.querySelectorAll('.error-message').forEach(e=>e.style.display='none');
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maritea’s</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --green: #A6BBA4;         /* muted sage green */
+    --yellow: #E5D68A;        /* soft mustard yellow */
+    --cream: #F9F7F1;         /* creamy white */
+    --olive: #5F6F52;         /* text accent color */
+    --glass: rgba(255,255,255,0.15);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--cream);
+    background: url(https://tandobeverage.com/wp-content/uploads/2022/07/milk-tea-business-appealing-marketing-strategy.jpg);
+    background-size: cover;
+    background-position: center;
+    color: var(--olive);
+}
+
+/* Header */
+header {
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: var(--cream);
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--glass);
+    pointer-events: none;
+}
+
+header h1 {
+    font-size: 4rem;
+    color: #104a17;
+    margin-bottom: 15px;
+    background-size: 200% auto;
+    cursor: default;
+}
+
+header h1 span{
+    font-size: 4rem;
+    color: #E5D68A;
+    margin-bottom: 15px;
+    background-size: 200% auto;
+    cursor: default;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 40px;
+    font-weight: bold;
+    cursor: default;
+}
+
+/* Shop button */
+.shop-button {
+    display: inline-block;
+    padding: 15px 45px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    background-color: #102b13;
+    color: var(--yellow);
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+}
+
+.shop-button:hover {
+    background-color: var(--yellow);
+    color: #102b13;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Features Section */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 80px 20px;
+    max-width: 8000px;
+    margin: 0 auto;
+    background-color: var(--cream);
+}
+
+.feature-card {
+    background-color: #ffffff;
+    border-radius: 70px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    cursor: default;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.feature-card-content {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.feature-card h3 {
+    color: var(--olive);
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--olive);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Footer */
+footer {
+    background-color:#324534;
+    color: var(--olive);
+    text-align: center;
+    padding: 40px 20px;
+    cursor: default;
+}
+
+footer a {
+    color: var(--olive);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--yellow);
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    header h1 {
+        font-size: 3rem;
+    }
+    header p {
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Mari<span>tea's</span></h1>
+    <p>Where there’s joy in every tea.</p>
+    <a href="login.html" class="shop-button">Shop Now</a>
+</header>
+
+<!-- Features -->
+<section class="features">
+    <div class="feature-card">
+        <img src="https://worldlytreat.com/wp-content/uploads/2024/04/Tiger-milk-tea-3.jpg">
+        <div class="feature-card-content">
+            <h3>Classic Milkteas</h3>
+            <p>Smooth, creamy, and timeless — our classic milk teas bring comfort in every sip.
+Taste the joy that never goes out of style.</p>
+        </div>
+    </div>
+    <div class="feature-card">
+        <img src="https://www.thehungrybites.com/wp-content/uploads/2023/06/coffee-ice-cream-frappe-frappuccino-feat.jpg">
+        <div class="feature-card-content">
+            <h3>Frappes</h3>
+            <p>Chill out with a swirl of sweetness!
+Our frappes are where fun meets flavor — every sip a smile.</p>
+        </div>
+    </div>
+    <div class="feature-card">
+        <img src="https://www.emborg.com/app/uploads/2023/06/1200x900px_Classic-Cheeseburger-with-French-Fries.png">
+        <div class="feature-card-content">
+            <h3>Sides</h3>
+            <p>Perfect little bites to pair with your favorite tea.
+Because joy tastes even better when shared.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Maritea’s. All rights reserved. | <a href="login.html">Login</a></p>
+</footer>
+
+</body>
+</html>
+
+
